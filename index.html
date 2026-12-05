@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robozinho Acadêmico - Assistente Inteligente da Faculdade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Renderização de Markdown e Fórmulas Matemáticas (LaTeX/KaTeX) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Leitura de Arquivos PDF no Navegador (PDF.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Animação suave do Robozinho */
+        @keyframes floatBot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes pulseAntenna {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+        .bot-float {
+            animation: floatBot 3s ease-in-out infinite;
+        }
+        .bot-thinking {
+            animation: floatBot 0.65s ease-in-out infinite;
+        }
+        .antenna-glow {
+            animation: pulseAntenna 1.5s infinite;
+            transform-origin: center;
+        }
+        /* Estilização do conteúdo Markdown gerado pelo Robozinho */
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            font-weight: 800;
+            color: #1e293b;
+            margin-top: 1rem;
+            margin-bottom: 0.45rem;
+        }
+        .markdown-body h2 { font-size: 1.05rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+        .markdown-body h3 { font-size: 0.95rem; color: #4338ca; }
+        .markdown-body p { margin-bottom: 0.65rem; line-height: 1.65; }
+        .markdown-body ul, .markdown-body ol { margin-left: 1.25rem; margin-bottom: 0.75rem; }
+        .markdown-body ul { list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body li { margin-bottom: 0.3rem; line-height: 1.55; }
+        .markdown-body strong { color: #0f172a; font-weight: 700; }
+        .markdown-body code {
+            background-color: #eef2ff;
+            color: #3730a3;
+            padding: 0.15rem 0.35rem;
+            border-radius: 0.35rem;
+            font-size: 0.85em;
+            font-family: monospace;
+        }
+        .markdown-body pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 0.85rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+        }
+        .markdown-body pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        .markdown-body blockquote {
+            border-left: 4px solid #6366f1;
+            background-color: #eef2ff;
+            padding: 0.6rem 0.9rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 0.75rem 0;
+            color: #312e81;
+            font-weight: 500;
+        }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shrink-0 shadow-2xs z-20">
+        <div class="flex items-center gap-3">
+            <!-- Avatar SVG do Robozinho -->
+            <div id="header-bot-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm bot-float shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="32" y1="6" x2="32" y2="15" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="32" cy="5" r="3.5" fill="#34D399" class="antenna-glow"/>
+                    <rect x="14" y="15" width="36" height="28" rx="9" fill="#FFFFFF"/>
+                    <rect x="19" y="21" width="26" height="14" rx="5" fill="#1E1B4B"/>
+                    <circle cx="26" cy="28" r="2.8" fill="#38BDF8"/>
+                    <circle cx="38" cy="28" r="2.8" fill="#38BDF8"/>
+                    <path d="M27 32.5C29 34 35 34 37 32.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="22" y="46" width="20" height="11" rx="4" fill="#E0E7FF"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">ROBOZINHO ACADÊMICO</h1>
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold">PRECISÃO UNIVERSITÁRIA</span>
+                </div>
+                <p id="bot-status-text" class="text-xs text-slate-500 font-medium">Pronto para resolver questões, cálculos, provas e artigos com fontes.</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Seletor de Área/Curso -->
+            <select id="course-area" class="hidden sm:block bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-indigo-500">
+                <option value="Geral / Multidisciplinar">📚 Área: Geral / Todas</option>
+                <option value="Engenharia, Exatas e Cálculo">📐 Exatas, Cálculo e Engenharia</option>
+                <option value="Administração, Logística e Economia">📊 Administração, Logística e Gestão</option>
+                <option value="Direito e Legislação">⚖️ Direito e Legislação</option>
+                <option value="Saúde, Biologia e Medicina">🩺 Saúde e Ciências Biológicas</option>
+                <option value="Tecnologia da Informação e Programação">💻 TI, Algoritmos e Programação</option>
+                <option value="Ciências Humanas, Pedagogia e Psicologia">🧠 Humanas, Psicologia e Educação</option>
+            </select>
+
+            <button onclick="toggleHistorySidebar()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition">
+                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>
+                <span class="hidden md:inline">Histórico</span>
+            </button>
+            <button id="btn-api-key" onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition" title="Configurar Chave API gratuita do Google Gemini">
+                <i class="fa-solid fa-key text-amber-600"></i>
+                <span id="api-key-status-label">Configurar API</span>
+            </button>
+            <button onclick="clearCurrentChat()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition" title="Iniciar nova questão">
+                <i class="fa-solid fa-plus"></i>
+                <span class="hidden sm:inline">Nova Questão</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TOAST DE AVISOS -->
+    <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- CORPO PRINCIPAL -->
+    <div class="flex-1 flex min-h-0 relative">
+
+        <!-- BARRA LATERAL DE HISTÓRICO SALVO -->
+        <aside id="history-sidebar" class="hidden lg:flex w-72 bg-white border-r border-slate-200 flex-col shrink-0 z-10">
+            <div class="p-3.5 border-b border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-bookmark text-indigo-600"></i> Caderno Salvo
+                </span>
+                <button onclick="clearSavedHistory()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Limpar</button>
+            </div>
+            <div id="history-list" class="flex-1 overflow-y-auto p-2.5 space-y-2">
+                <p class="text-xs text-slate-400 text-center py-8">Nenhuma questão salva ainda.</p>
+            </div>
+        </aside>
+
+        <!-- ÁREA CENTRAL DE CONVERSA E RESOLUÇÃO -->
+        <main class="flex-1 flex flex-col min-w-0 bg-slate-50/70">
+
+            <!-- BARRA DE MODOS DE RESPOSTA -->
+            <div class="bg-white border-b border-slate-200 px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase mr-1 shrink-0">Modo:</span>
+                <button onclick="setStudyMode('passo_a_passo')" id="mode-passo_a_passo" class="mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white shadow-2xs cursor-pointer whitespace-nowrap transition">
+                    <i class="fa-solid fa-list-check mr-1"></i>Passo a Passo Detalhado
+                </button>
+                <button onclick="setStudyMode('multipla_escolha')" id="mode-multipla_escolha" class="mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition">
+                    <i class="fa-solid fa-circle-dot mr-1"></i>Múltipla Escolha (A, B, C, D, E)
+                </button>
+                <button onclick="setStudyMode('direto')" id="mode-direto" class="mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition">
+                    <i class="fa-solid fa-bolt mr-1"></i>Gabarito Rápido + Justificativa
+                </button>
+                <button onclick="setStudyMode('resumo')" id="mode-resumo" class="mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition">
+                    <i class="fa-solid fa-file-lines mr-1"></i>Resumo / Fichamento ABNT
+                </button>
+                <button onclick="setStudyMode('simulado')" id="mode-simulado" class="mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i>Treinar com Questões
+                </button>
+            </div>
+
+            <!-- FEED DE MENSAGENS -->
+            <div id="chat-feed" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-5">
+                <!-- Boas-vindas inicial do Robozinho -->
+                <div id="welcome-card" class="max-w-3xl mx-auto bg-white rounded-3xl border border-indigo-100 p-5 sm:p-7 shadow-xs">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md bot-float shrink-0">
+                            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="32" y1="6" x2="32" y2="15" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="32" cy="5" r="3.5" fill="#34D399" class="antenna-glow"/>
+                                <rect x="14" y="15" width="36" height="28" rx="9" fill="#FFFFFF"/>
+                                <rect x="19" y="21" width="26" height="14" rx="5" fill="#1E1B4B"/>
+                                <circle cx="26" cy="28" r="2.8" fill="#38BDF8"/>
+                                <circle cx="38" cy="28" r="2.8" fill="#38BDF8"/>
+                                <path d="M27 32.5C29 34 35 34 37 32.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="22" y="46" width="20" height="11" rx="4" fill="#E0E7FF"/>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h2 class="text-lg font-black text-slate-900">Olá! Sou o seu Robozinho Acadêmico 🤖🎓</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Cole abaixo o enunciado da sua questão da faculdade, envie um <strong>print da prova/exercício</strong> (pode usar <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-bold">Ctrl + V</kbd>) ou anexe um <strong>arquivo PDF</strong> (apostila, lista de exercícios ou artigo). Eu leio o conteúdo, faço os cálculos passo a passo e justifico cada alternativa.
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-4">
+                                <button onclick="fillSampleQuestion('calc')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer transition">
+                                    📐 Exemplo: Cálculo / Derivada
+                                </button>
+                                <button onclick="fillSampleQuestion('mcq')" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold cursor-pointer transition">
+                                    🎯 Exemplo: Questão de Múltipla Escolha
+                                </button>
+                                <button onclick="fillSampleQuestion('law')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold cursor-pointer transition">
+                                    ⚖️ Exemplo: Conceito / Artigo Acadêmico
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÁREA DE ENTRADA DE QUESTÃO (COM SUPORTE A IMAGEM / PRINT E PDF) -->
+            <div class="bg-white border-t border-slate-200 p-3 sm:p-4 shrink-0">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Pré-visualização de imagem colada/anexada -->
+                    <div id="image-preview-box" class="hidden mb-2.5 p-2 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <img id="image-preview-thumb" src="" alt="Questão anexada" class="h-14 w-auto rounded-lg border border-indigo-300 object-cover">
+                            <div>
+                                <p class="text-xs font-extrabold text-indigo-900">Imagem da questão anexada!</p>
+                                <p class="text-[11px] text-indigo-700">O robozinho vai ler o texto/fórmulas da imagem e resolver.</p>
+                            </div>
+                        </div>
+                        <button onclick="removeAttachedImage()" class="w-7 h-7 rounded-lg bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 flex items-center justify-center cursor-pointer" title="Remover imagem">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Pré-visualização de PDF anexado -->
+                    <div id="pdf-preview-box" class="hidden mb-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                                <i class="fa-solid fa-file-pdf text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="pdf-preview-name" class="text-xs font-extrabold text-rose-950 truncate">documento.pdf</p>
+                                <p id="pdf-preview-meta" class="text-[11px] text-rose-700 font-medium">PDF lido e pronto! Peça para resolver questões ou resumir.</p>
+                            </div>
+                        </div>
+                        <button onclick="removeAttachedPdf()" class="w-7 h-7 rounded-lg bg-white text-rose-600 hover:bg-rose-100 border border-rose-200 flex items-center justify-center cursor-pointer shrink-0" title="Remover PDF">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-end gap-2 bg-slate-50 border-2 border-slate-300 focus-within:border-indigo-500 focus-within:bg-white rounded-2xl p-2 transition shadow-2xs">
+                        <!-- Botão anexar foto/print -->
+                        <label class="p-2.5 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer transition shrink-0" title="Anexar foto ou print da questão">
+                            <i class="fa-solid fa-image text-base"></i>
+                            <input id="image-file-input" type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                        </label>
+
+                        <!-- Botão anexar arquivo PDF -->
+                        <label class="p-2.5 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition shrink-0" title="Anexar PDF (apostila, prova ou lista de exercícios)">
+                            <i class="fa-solid fa-file-pdf text-base"></i>
+                            <input id="pdf-file-input" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event)" class="hidden">
+                        </label>
+
+                        <textarea id="question-input" rows="2" onkeydown="handleInputKeydown(event)" onpaste="handlePasteImage(event)" placeholder="Cole a questão, anexe um PDF/print ou aperte Ctrl+V..." class="flex-1 bg-transparent text-sm text-slate-900 placeholder-slate-400 resize-none focus:outline-none py-1.5 max-h-40"></textarea>
+
+                        <!-- Toggle Pesquisa Web -->
+                        <button id="btn-grounding" onclick="toggleGrounding()" class="px-2.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer shrink-0 transition" title="Pesquisa acadêmica na web ativada">
+                            <i class="fa-solid fa-globe"></i>
+                            <span class="hidden sm:inline">Web ON</span>
+                        </button>
+
+                        <!-- Botão Enviar -->
+                        <button id="send-btn" onclick="submitQuestion()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition active:scale-95 shrink-0">
+                            <span>Resolver</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5 px-1">
+                        <span>Dica: Pressione <strong>Enter</strong> para enviar ou <strong>Shift + Enter</strong> para quebrar linha.</span>
+                        <span id="mode-indicator-footer" class="font-semibold text-indigo-600">Modo: Passo a Passo Detalhado</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DE CONFIGURAÇÃO DA CHAVE API GEMINI -->
+    <div id="api-key-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-indigo-200 max-w-md w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="text-base font-black text-slate-900">Chave API do Google Gemini</h3>
+                </div>
+                <button onclick="closeApiKeyModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-3.5 text-xs text-slate-600">
+                <p class="leading-relaxed">
+                    Para o Robozinho responder no seu link externo do <strong>GitHub Pages</strong>, cole abaixo sua chave gratuita do Google AI Studio (ela fica salva apenas no seu navegador):
+                </p>
+
+                <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-1.5 text-indigo-950">
+                    <p class="font-extrabold"><i class="fa-solid fa-wand-magic-sparkles text-indigo-600 mr-1"></i>Como pegar sua chave grátis em 1 minuto:</p>
+                    <ol class="list-decimal ml-4 space-y-1">
+                        <li>Acesse <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="font-extrabold text-indigo-600 underline">aistudio.google.com/apikey</a> e entre com seu Gmail.</li>
+                        <li>Clique em <strong>Create API key</strong> (Criar chave de API).</li>
+                        <li>Copie o código que começa com <code>AIza...</code> e cole abaixo.</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <label class="block font-extrabold text-slate-700 mb-1">Sua Chave API (AIza...)</label>
+                    <input id="api-key-input" type="password" placeholder="Cole sua chave AIzaSy... aqui" class="w-full bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500 focus:bg-white">
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="removeSavedApiKey()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer transition">
+                        Remover Chave
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeApiKeyModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer transition">
+                            Cancelar
+                        </button>
+                        <button type="button" onclick="saveApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm cursor-pointer transition">
+                            <i class="fa-solid fa-check mr-1"></i>Salvar Chave
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_HISTORY_KEY = 'robozinho_academico_historico_v1';
+        const STORAGE_API_KEY = 'robozinho_gemini_key';
+
+        const STUDY_MODES = {
+            passo_a_passo: {
+                label: 'Passo a Passo Detalhado',
+                instruction: 'Resolva a questão de forma extremamente clara, didática e rigorosa em etapas numeradas (1. Interpretação e Dados, 2. Conceito/Fórmula Aplicada, 3. Desenvolvimento Passo a Passo, 4. Resposta Final Destacada). Mostre todos os cálculos intermediários.'
+            },
+            multipla_escolha: {
+                label: 'Múltipla Escolha (A, B, C, D, E)',
+                instruction: 'Analise a questão de múltipla escolha com rigor universitário: primeiro indique claramente qual é a ALTERNATIVA CORRETA em destaque; em seguida, justifique por que ela está certa e explique objetivamente por que CADA UMA das outras alternativas está incorreta.'
+            },
+            direto: {
+                label: 'Gabarito Rápido + Justificativa',
+                instruction: 'Forneça primeiramente o GABARITO / RESPOSTA FINAL logo na primeira linha em destaque, seguido de uma justificativa técnica objetiva, direta e fundamentada em até 2 parágrafos curtos.'
+            },
+            resumo: {
+                label: 'Resumo / Fichamento ABNT',
+                instruction: 'Elabore um fichamento acadêmico estruturado contendo: Tema Central, Conceitos-Chave em tópicos, Síntese Crítica e Sugestão de Citação/Referência no padrão ABNT.'
+            },
+            simulado: {
+                label: 'Treinar com Questões',
+                instruction: 'Com base no tema, texto ou PDF enviado pelo estudante, crie 3 questões inéditas de nível universitário (estilo ENADE / concurso) e apresente o gabarito comentado ao final de cada uma.'
+            }
+        };
+
+        const appState = {
+            studyMode: 'passo_a_passo',
+            useGrounding: true,
+            attachedImageBase64: null,
+            attachedImageMime: null,
+            attachedPdfName: null,
+            attachedPdfText: null,
+            attachedPdfPages: 0,
+            chatHistory: [],
+            savedNotebook: [],
+            isGenerating: false
+        };
+
+        // =========================================================
+        // INICIALIZAÇÃO E GERENCIAMENTO DE CHAVE API
+        // =========================================================
+        window.onload = function () {
+            try {
+                const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+                if (raw) {
+                    appState.savedNotebook = JSON.parse(raw);
+                }
+            } catch (e) {
+                appState.savedNotebook = [];
+            }
+            updateApiKeyButtonUI();
+            renderSavedHistory();
+        };
+
+        function getStoredApiKey() {
+            return (localStorage.getItem(STORAGE_API_KEY) || '').trim();
+        }
+
+        function updateApiKeyButtonUI() {
+            const key = getStoredApiKey();
+            const btn = document.getElementById('btn-api-key');
+            const label = document.getElementById('api-key-status-label');
+            if (!btn || !label) return;
+
+            if (key) {
+                btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition';
+                btn.innerHTML = '<i class="fa-solid fa-key text-emerald-600"></i><span id="api-key-status-label">API Ativa</span>';
+            } else {
+                btn.className = 'px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition';
+                btn.innerHTML = '<i class="fa-solid fa-key text-amber-600"></i><span id="api-key-status-label">Configurar API</span>';
+            }
+        }
+
+        function openApiKeyModal() {
+            const modal = document.getElementById('api-key-modal');
+            const input = document.getElementById('api-key-input');
+            if (input) input.value = getStoredApiKey();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeApiKeyModal() {
+            const modal = document.getElementById('api-key-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('api-key-input');
+            const val = (input?.value || '').trim();
+            if (!val) {
+                showToast('Cole uma chave API válida antes de salvar.', 'warning');
+                return;
+            }
+            localStorage.setItem(STORAGE_API_KEY, val);
+            updateApiKeyButtonUI();
+            closeApiKeyModal();
+            showToast('Chave API salva com sucesso! Já pode resolver questões.', 'success');
+        }
+
+        function removeSavedApiKey() {
+            localStorage.removeItem(STORAGE_API_KEY);
+            const input = document.getElementById('api-key-input');
+            if (input) input.value = '';
+            updateApiKeyButtonUI();
+            closeApiKeyModal();
+            showToast('Chave API removida deste navegador.', 'info');
+        }
+
+        // =========================================================
+        // CONTROLES DE INTERFACE E MODOS DE ESTUDO
+        // =========================================================
+        function setStudyMode(modeKey) {
+            if (!STUDY_MODES[modeKey]) return;
+            appState.studyMode = modeKey;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = 'mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition';
+            });
+            const activeBtn = document.getElementById(`mode-${modeKey}`);
+            if (activeBtn) {
+                activeBtn.className = 'mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white shadow-2xs cursor-pointer whitespace-nowrap transition';
+            }
+            document.getElementById('mode-indicator-footer').textContent = `Modo: ${STUDY_MODES[modeKey].label}`;
+        }
+
+        function toggleGrounding() {
+            appState.useGrounding = !appState.useGrounding;
+            const btn = document.getElementById('btn-grounding');
+            if (appState.useGrounding) {
+                btn.className = 'px-2.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer shrink-0 transition';
+                btn.innerHTML = '<i class="fa-solid fa-globe"></i><span class="hidden sm:inline">Web ON</span>';
+                showToast('Pesquisa na Web ativada para fontes acadêmicas.', 'info');
+            } else {
+                btn.className = 'px-2.5 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 transition';
+                btn.innerHTML = '<i class="fa-solid fa-globe"></i><span class="hidden sm:inline">Web OFF</span>';
+                showToast('Pesquisa na Web desativada.', 'info');
+            }
+        }
+
+        function toggleHistorySidebar() {
+            const sidebar = document.getElementById('history-sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('flex');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('inset-y-0');
+            sidebar.classList.toggle('left-0');
+            sidebar.classList.toggle('shadow-2xl');
+        }
+
+        function clearCurrentChat() {
+            appState.chatHistory = [];
+            removeAttachedImage();
+            removeAttachedPdf();
+            document.getElementById('question-input').value = '';
+            const feed = document.getElementById('chat-feed');
+            feed.innerHTML = `
+                <div id="welcome-card" class="max-w-3xl mx-auto bg-white rounded-3xl border border-indigo-100 p-5 sm:p-7 shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-robot text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-black text-slate-900">Nova Sessão de Estudos Iniciada!</h2>
+                            <p class="text-xs text-slate-500">Cole sua próxima questão, anexe um PDF ou cole um print da prova abaixo.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            showToast('Tela limpa! Pronto para nova questão.', 'info');
+        }
+
+        function fillSampleQuestion(type) {
+            const input = document.getElementById('question-input');
+            if (type === 'calc') {
+                setStudyMode('passo_a_passo');
+                input.value = 'Calcule a derivada primeira da função f(x) = (3x² + 2x) · e^(2x) e determine o valor de f\'(0).';
+            } else if (type === 'mcq') {
+                setStudyMode('multipla_escolha');
+                input.value = '(ENADE) Na gestão da cadeia de suprimentos, o efeito chicote (bullwhip effect) caracteriza-se por:\nA) Redução gradual dos estoques de segurança à medida que se afasta do consumidor final.\nB) Amplificação da variabilidade da demanda à medida que os pedidos sobem na cadeia de suprimentos.\nC) Eliminação total dos custos de armazenagem por meio do sistema Just-in-Time.\nD) Padronização dos lotes de compra entre varejistas e fornecedores de matéria-prima.\nE) Queda permanente no tempo de ressuprimento (lead time) dos centros de distribuição.';
+            } else if (type === 'law') {
+                setStudyMode('direto');
+                input.value = 'Explique a diferença entre responsabilidade civil objetiva e responsabilidade civil subjetiva no Código Civil Brasileiro, citando os artigos correspondentes.';
+            }
+            input.focus();
+        }
+
+        // =========================================================
+        // UPLOAD E COLAGEM DE IMAGENS (PRINTS DE QUESTÕES)
+        // =========================================================
+        function handleImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            processImageFile(file);
+            event.target.value = '';
+        }
+
+        function handlePasteImage(event) {
+            const items = event.clipboardData?.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    const file = item.getAsFile();
+                    if (file) {
+                        processImageFile(file);
+                        event.preventDefault();
+                        break;
+                    }
+                }
+            }
+        }
+
+        function processImageFile(file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                const [meta, base64Data] = dataUrl.split(',');
+                const mimeMatch = meta.match(/data:(.*?);base64/);
+                appState.attachedImageBase64 = base64Data;
+                appState.attachedImageMime = mimeMatch ? mimeMatch[1] : 'image/png';
+
+                document.getElementById('image-preview-thumb').src = dataUrl;
+                document.getElementById('image-preview-box').classList.remove('hidden');
+                showToast('Imagem da questão carregada!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeAttachedImage() {
+            appState.attachedImageBase64 = null;
+            appState.attachedImageMime = null;
+            const box = document.getElementById('image-preview-box');
+            if (box) box.classList.add('hidden');
+        }
+
+        // =========================================================
+        // LEITURA DE ARQUIVOS PDF NO NAVEGADOR (PDF.JS)
+        // =========================================================
+        async function handlePdfUpload(event) {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (!file) return;
+
+            if (!window.pdfjsLib) {
+                showToast('Biblioteca de leitura de PDF ainda carregando. Tente novamente em 2 segundos.', 'warning');
+                return;
+            }
+
+            try {
+                showToast('Lendo páginas do PDF...', 'info');
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                const totalPages = pdf.numPages;
+                const maxPagesToRead = Math.min(totalPages, 35);
+                let extractedText = '';
+
+                for (let pageNum = 1; pageNum <= maxPagesToRead; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const textContent = await page.getTextContent();
+                    const pageStrings = textContent.items.map(item => item.str).join(' ');
+                    extractedText += `\n--- [PÁGINA ${pageNum} DE ${totalPages}] ---\n${pageStrings}\n`;
+                }
+
+                const cleanText = extractedText.trim();
+                if (!cleanText) {
+                    showToast('Este PDF parece ser apenas imagem escaneada. Tire um print da questão e cole com Ctrl+V!', 'warning');
+                    return;
+                }
+
+                appState.attachedPdfName = file.name;
+                appState.attachedPdfText = cleanText.slice(0, 85000);
+                appState.attachedPdfPages = totalPages;
+
+                document.getElementById('pdf-preview-name').textContent = file.name;
+                document.getElementById('pdf-preview-meta').textContent = `${totalPages} página(s) extraída(s) com sucesso. Digite sua pergunta abaixo!`;
+                document.getElementById('pdf-preview-box').classList.remove('hidden');
+                showToast(`PDF "${file.name}" carregado (${totalPages} págs)!`, 'success');
+            } catch (err) {
+                console.error('Erro ao ler PDF:', err);
+                showToast('Não foi possível ler este PDF. Verifique se o arquivo não está protegido por senha.', 'warning');
+            }
+        }
+
+        function removeAttachedPdf() {
+            appState.attachedPdfName = null;
+            appState.attachedPdfText = null;
+            appState.attachedPdfPages = 0;
+            const box = document.getElementById('pdf-preview-box');
+            if (box) box.classList.add('hidden');
+        }
+
+        function handleInputKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                submitQuestion();
+            }
+        }
+
+        // =========================================================
+        // CHAMADA À API GEMINI COM EXPONENTIAL BACKOFF
+        // =========================================================
+        async function fetchGeminiWithRetry(payload, maxRetries = 3) {
+            const storedKey = getStoredApiKey();
+            const runtimeKey = "";
+            const apiKey = storedKey || runtimeKey;
+
+            const isExternalHost = !window.location.hostname.includes('googleusercontent') && !window.location.hostname.includes('webcontainer') && window.location.protocol !== 'about:';
+            if (!apiKey && isExternalHost) {
+                const err = new Error('MISSING_API_KEY');
+                err.userMessage = 'Nenhuma **Chave API do Google Gemini** foi configurada neste navegador. Clique no botão **Configurar API** no topo para adicionar sua chave gratuita em 1 minuto.';
+                throw err;
+            }
+
+            const modelName = storedKey ? 'gemini-2.5-flash' : 'gemini-3-flash-preview';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        let apiErrDetail = '';
+                        try {
+                            const errJson = await response.json();
+                            apiErrDetail = errJson?.error?.message || '';
+                        } catch (_) {}
+
+                        if (response.status === 400 || response.status === 403) {
+                            const authErr = new Error('INVALID_API_KEY');
+                            authErr.userMessage = `Chave API inválida ou sem permissão (${response.status}). Clique em **Configurar API** no topo e verifique sua chave do Google AI Studio.${apiErrDetail ? `\n\n*Detalhe técnico:* \`${apiErrDetail}\`` : ''}`;
+                            throw authErr;
+                        }
+                        if (response.status === 429) {
+                            const quotaErr = new Error('QUOTA_EXCEEDED');
+                            quotaErr.userMessage = 'Limite gratuito de requisições por minuto atingido (Erro 429). Aguarde cerca de 30 segundos e clique em **Resolver** novamente.';
+                            throw quotaErr;
+                        }
+                        throw new Error(`HTTP ${response.status}${apiErrDetail ? ': ' + apiErrDetail : ''}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (err.message === 'MISSING_API_KEY' || err.message === 'INVALID_API_KEY' || err.message === 'QUOTA_EXCEEDED' || attempt === maxRetries) {
+                        throw err;
+                    }
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // =========================================================
+        // ENVIO DA QUESTÃO E PROCESSAMENTO DE RESPOSTA
+        // =========================================================
+        async function submitQuestion() {
+            if (appState.isGenerating) return;
+
+            const inputEl = document.getElementById('question-input');
+            const rawQuestion = inputEl.value.trim();
+            const hasImage = Boolean(appState.attachedImageBase64);
+            const hasPdf = Boolean(appState.attachedPdfText);
+
+            if (!rawQuestion && !hasImage && !hasPdf) {
+                showToast('Digite uma questão, cole um print ou anexe um PDF antes de clicar em Resolver.', 'warning');
+                return;
+            }
+
+            const welcomeCard = document.getElementById('welcome-card');
+            if (welcomeCard) welcomeCard.remove();
+
+            const courseArea = document.getElementById('course-area').value;
+            const modeConfig = STUDY_MODES[appState.studyMode];
+
+            const userVisibleQuestion = rawQuestion || (hasPdf ? `Analisar e resolver o PDF: ${appState.attachedPdfName}` : 'Resolver questão da imagem anexada.');
+            const currentImgDataUrl = hasImage ? `data:${appState.attachedImageMime};base64,${appState.attachedImageBase64}` : null;
+            const currentPdfLabel = hasPdf ? `${appState.attachedPdfName} (${appState.attachedPdfPages} págs)` : null;
+
+            appendUserMessage(userVisibleQuestion, currentImgDataUrl, currentPdfLabel);
+
+            const partsForApi = [];
+            let promptText = `[ÁREA ACADÊMICA: ${courseArea}]\n[MODO DE RESOLUÇÃO: ${modeConfig.label}]\n[INSTRUÇÃO DE PRECISÃO: ${modeConfig.instruction}]\n\n`;
+
+            if (hasPdf) {
+                promptText += `CONTEÚDO EXTRAÍDO DO ARQUIVO PDF ("${appState.attachedPdfName}"):\n"""\n${appState.attachedPdfText}\n"""\n\n`;
+            }
+
+            promptText += `SOLICITAÇÃO DO ESTUDANTE:\n${rawQuestion || 'Leia integralmente o material/imagem enviado e resolva todas as questões com precisão universitária.'}`;
+            partsForApi.push({ text: promptText });
+
+            if (hasImage) {
+                partsForApi.push({
+                    inlineData: {
+                        mimeType: appState.attachedImageMime,
+                        data: appState.attachedImageBase64
+                    }
+                });
+            }
+
+            inputEl.value = '';
+            removeAttachedImage();
+            removeAttachedPdf();
+
+            appState.chatHistory.push({
+                role: 'user',
+                parts: partsForApi
+            });
+
+            setBotThinkingState(true);
+            const loadingId = appendLoadingBubble();
+
+            try {
+                const systemInstructionText = `Você é o Robozinho Acadêmico, um tutor universitário PhD especialista em resolver questões de faculdade com precisão científica, matemática, jurídica e textual máxima.
+Regras obrigatórias:
+1. Responda sempre em Português do Brasil claro, acadêmico e didático.
+2. Verifique rigorosamente todos os cálculos aritméticos, algébricos, estatísticos e lógicos antes de apresentar a resposta final. Use notação matemática LaTeX ($...$ para inline e $$...$$ para blocos) quando houver equações.
+3. Nunca invente leis, artigos, fórmulas ou citações. Se houver dúvida ou ambiguidade no enunciado, aponte explicitamente.
+4. Destaque sempre a conclusão ou alternativa correta de forma inequívoca.`;
+
+                const payload = {
+                    contents: appState.chatHistory,
+                    systemInstruction: {
+                        parts: [{ text: systemInstructionText }]
+                    }
+                };
+
+                if (appState.useGrounding) {
+                    payload.tools = [{ google_search: {} }];
+                }
+
+                const result = await fetchGeminiWithRetry(payload);
+                removeLoadingBubble(loadingId);
+
+                const candidate = result?.candidates?.[0];
+                const replyText = candidate?.content?.parts?.map(p => p.text).filter(Boolean).join('\n')
+                    || 'Não consegui gerar uma resposta para esta questão. Tente reformular o enunciado.';
+
+                const groundingChunks = candidate?.groundingMetadata?.groundingChunks || [];
+                const sources = groundingChunks
+                    .map(c => c.web)
+                    .filter(w => w && w.uri && w.title);
+
+                appState.chatHistory.push({
+                    role: 'model',
+                    parts: [{ text: replyText }]
+                });
+
+                appendBotMessage(replyText, sources);
+                saveToNotebook(userVisibleQuestion, replyText, sources);
+
+            } catch (error) {
+                removeLoadingBubble(loadingId);
+                if (appState.chatHistory.length > 0 && appState.chatHistory[appState.chatHistory.length - 1].role === 'user') {
+                    appState.chatHistory.pop();
+                }
+
+                const customMsg = error?.userMessage
+                    ? `⚠️ ${error.userMessage}`
+                    : `⚠️ Não foi possível conectar à inteligência artificial (${escapeHtml(error?.message || 'Erro de rede')}). Verifique sua **Chave API** no topo ou sua conexão com a internet e tente novamente.`;
+
+                appendBotMessage(customMsg, []);
+                if (error?.message === 'MISSING_API_KEY' || error?.message === 'INVALID_API_KEY') {
+                    openApiKeyModal();
+                }
+            } finally {
+                setBotThinkingState(false);
+            }
+        }
+
+        // =========================================================
+        // RENDERIZAÇÃO DAS MENSAGENS NO FEED
+        // =========================================================
+        function setBotThinkingState(thinking) {
+            appState.isGenerating = thinking;
+            const avatar = document.getElementById('header-bot-avatar');
+            const statusText = document.getElementById('bot-status-text');
+            const sendBtn = document.getElementById('send-btn');
+
+            if (thinking) {
+                avatar.classList.remove('bot-float');
+                avatar.classList.add('bot-thinking');
+                statusText.textContent = 'Analisando enunciado, verificando cálculos e fontes...';
+                statusText.classList.add('text-indigo-600', 'font-bold');
+                sendBtn.disabled = true;
+                sendBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            } else {
+                avatar.classList.remove('bot-thinking');
+                avatar.classList.add('bot-float');
+                statusText.textContent = 'Pronto para resolver questões, cálculos, provas e artigos com fontes.';
+                statusText.classList.remove('text-indigo-600', 'font-bold');
+                sendBtn.disabled = false;
+                sendBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+
+        function appendUserMessage(text, imageDataUrl, pdfLabel) {
+            const feed = document.getElementById('chat-feed');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'max-w-3xl mx-auto flex justify-end';
+
+            const imgHtml = imageDataUrl
+                ? `<img src="${imageDataUrl}" alt="Print da questão" class="max-h-56 rounded-xl border border-indigo-300 mb-2 object-contain bg-white">`
+                : '';
+
+            const pdfHtml = pdfLabel
+                ? `<div class="mb-2 px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-rose-200"></i>
+                    <span>${escapeHtml(pdfLabel)}</span>
+                   </div>`
+                : '';
+
+            wrapper.innerHTML = `
+                <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-xs max-w-[88%]">
+                    ${imgHtml}
+                    ${pdfHtml}
+                    <p class="text-xs sm:text-sm whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</p>
+                </div>
+            `;
+            feed.appendChild(wrapper);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function appendLoadingBubble() {
+            const feed = document.getElementById('chat-feed');
+            const id = 'loading_' + Date.now();
+            const wrapper = document.createElement('div');
+            wrapper.id = id;
+            wrapper.className = 'max-w-3xl mx-auto flex items-start gap-3';
+            wrapper.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 bot-thinking shadow-xs">
+                    <i class="fa-solid fa-robot text-sm"></i>
+                </div>
+                <div class="bg-white border border-indigo-100 rounded-2xl rounded-tl-sm px-4 py-3 shadow-xs flex items-center gap-2.5 text-xs font-bold text-indigo-700">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span>O Robozinho está analisando a questão e conferindo os fundamentos...</span>
+                </div>
+            `;
+            feed.appendChild(wrapper);
+            feed.scrollTop = feed.scrollHeight;
+            return id;
+        }
+
+        function removeLoadingBubble(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function appendBotMessage(markdownText, sources = []) {
+            const feed = document.getElementById('chat-feed');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'max-w-3xl mx-auto flex items-start gap-3';
+
+            const renderedHtml = window.marked ? window.marked.parse(markdownText) : escapeHtml(markdownText);
+            const uniqueSources = [];
+            const seenUris = new Set();
+            sources.forEach(s => {
+                if (!seenUris.has(s.uri)) {
+                    seenUris.add(s.uri);
+                    uniqueSources.push(s);
+                }
+            });
+
+            const sourcesHtml = uniqueSources.length > 0 ? `
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-book-open text-indigo-500"></i> Fontes e Referências Consultadas:
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${uniqueSources.slice(0, 5).map(src => `
+                            <a href="${src.uri}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-indigo-700 truncate max-w-xs transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] mr-1"></i>${escapeHtml(src.title)}
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            wrapper.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                    <i class="fa-solid fa-robot text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-4 sm:p-5 shadow-xs">
+                    <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-100">
+                        <span class="text-[11px] font-black text-indigo-600 uppercase tracking-wider">Resolução do Robozinho</span>
+                        <button onclick="copyResponseText(this)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition">
+                            <i class="fa-regular fa-copy"></i> Copiar Resposta
+                        </button>
+                    </div>
+                    <div class="markdown-body text-xs sm:text-sm text-slate-800">${renderedHtml}</div>
+                    ${sourcesHtml}
+                </div>
+            `;
+
+            feed.appendChild(wrapper);
+
+            if (window.renderMathInElement) {
+                try {
+                    window.renderMathInElement(wrapper, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                } catch (e) {}
+            }
+
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function copyResponseText(btn) {
+            const card = btn.closest('.flex-1');
+            const body = card?.querySelector('.markdown-body');
+            if (!body) return;
+            const temp = document.createElement('textarea');
+            temp.value = body.innerText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+            showToast('Resolução copiada para a área de transferência!', 'success');
+        }
+
+        // =========================================================
+        // CADERNO DE ESTUDOS SALVO (LOCALSTORAGE)
+        // =========================================================
+        function saveToNotebook(question, answer, sources) {
+            appState.savedNotebook.unshift({
+                id: 'nb_' + Date.now(),
+                question: question.slice(0, 140),
+                fullQuestion: question,
+                answer,
+                sources,
+                date: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+            });
+            if (appState.savedNotebook.length > 25) {
+                appState.savedNotebook.length = 25;
+            }
+            try {
+                localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(appState.savedNotebook));
+            } catch (e) {}
+            renderSavedHistory();
+        }
+
+        function renderSavedHistory() {
+            const list = document.getElementById('history-list');
+            if (!list) return;
+
+            if (appState.savedNotebook.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-400 text-center py-8">Nenhuma questão salva ainda.</p>';
+                return;
+            }
+
+            list.innerHTML = appState.savedNotebook.map((item, idx) => `
+                <div onclick="loadSavedNotebookItem(${idx})" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/60 hover:bg-indigo-50/40 cursor-pointer transition">
+                    <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold mb-1">
+                        <span><i class="fa-solid fa-check-circle text-emerald-500 mr-1"></i>Resolvida</span>
+                        <span>${item.date}</span>
+                    </div>
+                    <p class="text-xs font-bold text-slate-800 line-clamp-2">${escapeHtml(item.question)}</p>
+                </div>
+            `).join('');
+        }
+
+        function loadSavedNotebookItem(idx) {
+            const item = appState.savedNotebook[idx];
+            if (!item) return;
+            const welcomeCard = document.getElementById('welcome-card');
+            if (welcomeCard) welcomeCard.remove();
+            appendUserMessage(item.fullQuestion, null, null);
+            appendBotMessage(item.answer, item.sources || []);
+        }
+
+        function clearSavedHistory() {
+            appState.savedNotebook = [];
+            localStorage.removeItem(STORAGE_HISTORY_KEY);
+            renderSavedHistory();
+            showToast('Caderno de estudos limpo.', 'info');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-indigo-600 text-white border-indigo-700',
+                warning: 'bg-amber-500 text-white border-amber-600',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-2.5 rounded-xl border shadow-lg text-xs font-bold flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid fa-robot"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
