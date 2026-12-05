@@ -103,25 +103,52 @@
     <!-- CABEÇALHO SUPERIOR -->
     <header class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shrink-0 shadow-2xs z-20">
         <div class="flex items-center gap-3">
-            <!-- Avatar SVG do Robozinho -->
-            <div id="header-bot-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm bot-float shrink-0">
-                <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="32" y1="6" x2="32" y2="15" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="32" cy="5" r="3.5" fill="#34D399" class="antenna-glow"/>
-                    <rect x="14" y="15" width="36" height="28" rx="9" fill="#FFFFFF"/>
-                    <rect x="19" y="21" width="26" height="14" rx="5" fill="#1E1B4B"/>
-                    <circle cx="26" cy="28" r="2.8" fill="#38BDF8"/>
-                    <circle cx="38" cy="28" r="2.8" fill="#38BDF8"/>
-                    <path d="M27 32.5C29 34 35 34 37 32.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-                    <rect x="22" y="46" width="20" height="11" rx="4" fill="#E0E7FF"/>
+            <!-- Avatar SVG da Pitica -->
+            <div id="header-bot-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm bot-float shrink-0 overflow-hidden p-0.5">
+                <svg class="w-full h-full" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Orelhas grandes pontudas marrom-escuras -->
+                    <path d="M16 36 L14 11 L33 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M64 36 L66 11 L47 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M18 32 L17 16 L29 25 Z" fill="#5C3D2E"/>
+                    <path d="M62 32 L63 16 L51 25 Z" fill="#5C3D2E"/>
+                    <!-- Peito branco e ombros caramelo -->
+                    <path d="M16 76 C16 61 26 55 40 55 C54 55 64 61 64 76 Z" fill="#B88456"/>
+                    <path d="M26 76 C26 62 32 57 40 57 C48 57 54 62 54 76 Z" fill="#FFFDF9"/>
+                    <!-- Cabeça marrom-chocolate escura -->
+                    <ellipse cx="40" cy="41" rx="23" ry="19" fill="#2A1B14"/>
+                    <!-- Sombra caramelo suave nas bordas -->
+                    <path d="M18 42 C18 52 27 59 40 59 C53 59 62 52 62 42 C62 49 53 56 40 56 C27 56 18 49 18 42 Z" fill="#4A3022"/>
+                    <!-- Listrinha branca subindo no nariz e manchinha assimétrica da Pitica -->
+                    <path d="M40 27 L37 42 L43 42 Z" fill="#FFFDF9"/>
+                    <ellipse cx="34.5" cy="48.5" rx="6.5" ry="4.5" fill="#FFFDF9"/>
+                    <ellipse cx="44" cy="49.5" rx="3.2" ry="2.5" fill="#FFFDF9"/>
+                    <!-- Olhos azuis brilhantes -->
+                    <ellipse cx="30" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                    <ellipse cx="50" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                    <ellipse cx="30" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                    <ellipse cx="50" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                    <circle cx="28.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                    <circle cx="48.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                    <!-- Narizinho escuro e boquinha -->
+                    <path d="M37.5 44.5 L42.5 44.5 L40 47.5 Z" fill="#18100C"/>
+                    <path d="M35 50.5 Q40 53 45 50.5" stroke="#F4A29E" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Sobrancelhas e Bigodes longos brancos -->
+                    <path d="M31 28 L25 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M49 28 L55 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M29 47 L9 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M29 49 L8 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M30 51 L11 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M51 47 L71 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M51 49 L72 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M50 51 L69 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
                 </svg>
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">ROBOZINHO ACADÊMICO</h1>
+                    <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">PITICA ACADÊMICA</h1>
                     <span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold">PRECISÃO UNIVERSITÁRIA</span>
                 </div>
-                <p id="bot-status-text" class="text-xs text-slate-500 font-medium">Pronto para resolver questões, cálculos, provas e artigos com fontes.</p>
+                <p id="bot-status-text" class="text-xs text-slate-500 font-medium">A Pitica está pronta para resolver questões, cálculos, provas e PDFs com fontes.</p>
             </div>
         </div>
 
@@ -196,25 +223,44 @@
 
             <!-- FEED DE MENSAGENS -->
             <div id="chat-feed" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-5">
-                <!-- Boas-vindas inicial do Robozinho -->
+                <!-- Boas-vindas inicial da Pitica -->
                 <div id="welcome-card" class="max-w-3xl mx-auto bg-white rounded-3xl border border-indigo-100 p-5 sm:p-7 shadow-xs">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md bot-float shrink-0">
-                            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="32" y1="6" x2="32" y2="15" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="32" cy="5" r="3.5" fill="#34D399" class="antenna-glow"/>
-                                <rect x="14" y="15" width="36" height="28" rx="9" fill="#FFFFFF"/>
-                                <rect x="19" y="21" width="26" height="14" rx="5" fill="#1E1B4B"/>
-                                <circle cx="26" cy="28" r="2.8" fill="#38BDF8"/>
-                                <circle cx="38" cy="28" r="2.8" fill="#38BDF8"/>
-                                <path d="M27 32.5C29 34 35 34 37 32.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-                                <rect x="22" y="46" width="20" height="11" rx="4" fill="#E0E7FF"/>
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md bot-float shrink-0 overflow-hidden p-1">
+                            <svg class="w-full h-full" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 36 L14 11 L33 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M64 36 L66 11 L47 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M18 32 L17 16 L29 25 Z" fill="#5C3D2E"/>
+                                <path d="M62 32 L63 16 L51 25 Z" fill="#5C3D2E"/>
+                                <path d="M16 76 C16 61 26 55 40 55 C54 55 64 61 64 76 Z" fill="#B88456"/>
+                                <path d="M26 76 C26 62 32 57 40 57 C48 57 54 62 54 76 Z" fill="#FFFDF9"/>
+                                <ellipse cx="40" cy="41" rx="23" ry="19" fill="#2A1B14"/>
+                                <path d="M18 42 C18 52 27 59 40 59 C53 59 62 52 62 42 C62 49 53 56 40 56 C27 56 18 49 18 42 Z" fill="#4A3022"/>
+                                <path d="M40 27 L37 42 L43 42 Z" fill="#FFFDF9"/>
+                                <ellipse cx="34.5" cy="48.5" rx="6.5" ry="4.5" fill="#FFFDF9"/>
+                                <ellipse cx="44" cy="49.5" rx="3.2" ry="2.5" fill="#FFFDF9"/>
+                                <ellipse cx="30" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                                <ellipse cx="50" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                                <ellipse cx="30" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                                <ellipse cx="50" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                                <circle cx="28.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                                <circle cx="48.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                                <path d="M37.5 44.5 L42.5 44.5 L40 47.5 Z" fill="#18100C"/>
+                                <path d="M35 50.5 Q40 53 45 50.5" stroke="#F4A29E" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M31 28 L25 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M49 28 L55 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M29 47 L9 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M29 49 L8 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M30 51 L11 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M51 47 L71 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M51 49 L72 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M50 51 L69 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
                             </svg>
                         </div>
                         <div class="text-center sm:text-left">
-                            <h2 class="text-lg font-black text-slate-900">Olá! Sou o seu Robozinho Acadêmico 🤖🎓</h2>
+                            <h2 class="text-lg font-black text-slate-900">Miau! Sou a Pitica Acadêmica 🐾🎓</h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                                Cole abaixo o enunciado da sua questão da faculdade, envie um <strong>print da prova/exercício</strong> (pode usar <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-bold">Ctrl + V</kbd>) ou anexe um <strong>arquivo PDF</strong> (apostila, lista de exercícios ou artigo). Eu leio o conteúdo, faço os cálculos passo a passo e justifico cada alternativa.
+                                Cole abaixo o enunciado da sua questão da faculdade, envie um <strong>print da prova/exercício</strong> (pode usar <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-bold">Ctrl + V</kbd>) ou anexe um <strong>arquivo PDF</strong> (apostila, lista de exercícios ou artigo). Eu leio o conteúdo, faço os cálculos passo a passo e justifico cada alternativa!
                             </p>
                             <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-4">
                                 <button onclick="fillSampleQuestion('calc')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer transition">
@@ -356,78 +402,108 @@
         const STORAGE_HISTORY_KEY = 'robozinho_academico_historico_v1';
         const STORAGE_API_KEY = 'robozinho_gemini_key';
 
+        const PITICA_AVATAR_SVG = `
+            <svg class="w-full h-full" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 36 L14 11 L33 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M64 36 L66 11 L47 24 Z" fill="#2A1B14" stroke="#1C110C" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M18 32 L17 16 L29 25 Z" fill="#5C3D2E"/>
+                <path d="M62 32 L63 16 L51 25 Z" fill="#5C3D2E"/>
+                <path d="M16 76 C16 61 26 55 40 55 C54 55 64 61 64 76 Z" fill="#B88456"/>
+                <path d="M26 76 C26 62 32 57 40 57 C48 57 54 62 54 76 Z" fill="#FFFDF9"/>
+                <ellipse cx="40" cy="41" rx="23" ry="19" fill="#2A1B14"/>
+                <path d="M18 42 C18 52 27 59 40 59 C53 59 62 52 62 42 C62 49 53 56 40 56 C27 56 18 49 18 42 Z" fill="#4A3022"/>
+                <path d="M40 27 L37 42 L43 42 Z" fill="#FFFDF9"/>
+                <ellipse cx="34.5" cy="48.5" rx="6.5" ry="4.5" fill="#FFFDF9"/>
+                <ellipse cx="44" cy="49.5" rx="3.2" ry="2.5" fill="#FFFDF9"/>
+                <ellipse cx="30" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                <ellipse cx="50" cy="39" rx="5" ry="4.2" fill="#38BDF8"/>
+                <ellipse cx="30" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                <ellipse cx="50" cy="39" rx="2.2" ry="3.6" fill="#0F172A"/>
+                <circle cx="28.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                <circle cx="48.7" cy="37.6" r="1.3" fill="#FFFFFF"/>
+                <path d="M37.5 44.5 L42.5 44.5 L40 47.5 Z" fill="#18100C"/>
+                <path d="M35 50.5 Q40 53 45 50.5" stroke="#F4A29E" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M31 28 L25 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                <path d="M49 28 L55 18" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                <path d="M29 47 L9 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M29 49 L8 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M30 51 L11 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M51 47 L71 44" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M51 49 L72 51" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M50 51 L69 57" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        `;
+
         const STUDY_MODES = {
             passo_a_passo: {
                 label: 'Passo a Passo Detalhado',
-                instruction: 'Resolva a questão de forma extremamente clara, didática e rigorosa em etapas numeradas (1. Interpretação e Dados, 2. Conceito/Fórmula Aplicada, 3. Desenvolvimento Passo a Passo, 4. Resposta Final Destacada). Mostre todos os cálculos intermediários.'
+                instruction: 'Resolva a questão de forma extremamente didática e estruturada: 1) Conceito/Fórmula aplicada; 2) Desenvolvimento detalhado passo a passo; 3) Conclusão final destacada.'
             },
             multipla_escolha: {
                 label: 'Múltipla Escolha (A, B, C, D, E)',
-                instruction: 'Analise a questão de múltipla escolha com rigor universitário: primeiro indique claramente qual é a ALTERNATIVA CORRETA em destaque; em seguida, justifique por que ela está certa e explique objetivamente por que CADA UMA das outras alternativas está incorreta.'
+                instruction: 'Identifique claramente qual alternativa é a CORRETA logo no início e, em seguida, justifique tecnicamente por que a correta está certa e por que cada uma das demais alternativas está incorreta.'
             },
             direto: {
                 label: 'Gabarito Rápido + Justificativa',
-                instruction: 'Forneça primeiramente o GABARITO / RESPOSTA FINAL logo na primeira linha em destaque, seguido de uma justificativa técnica objetiva, direta e fundamentada em até 2 parágrafos curtos.'
+                instruction: 'Apresente a resposta final ou alternativa correta imediatamente na primeira linha em negrito, seguida de uma justificativa técnica objetiva e precisa.'
             },
             resumo: {
                 label: 'Resumo / Fichamento ABNT',
-                instruction: 'Elabore um fichamento acadêmico estruturado contendo: Tema Central, Conceitos-Chave em tópicos, Síntese Crítica e Sugestão de Citação/Referência no padrão ABNT.'
+                instruction: 'Elabore um fichamento acadêmico estruturado em tópicos claros com conceitos-chave, definições formais, aplicações práticas e pontos importantes para prova.'
             },
             simulado: {
                 label: 'Treinar com Questões',
-                instruction: 'Com base no tema, texto ou PDF enviado pelo estudante, crie 3 questões inéditas de nível universitário (estilo ENADE / concurso) e apresente o gabarito comentado ao final de cada uma.'
+                instruction: 'Explique brevemente o tema solicitado e crie 3 questões inéditas de nível universitário (com gabarito comentado ao final) para o estudante treinar.'
             }
         };
 
         const appState = {
             studyMode: 'passo_a_passo',
             useGrounding: true,
+            isGenerating: false,
             attachedImageBase64: null,
             attachedImageMime: null,
-            attachedPdfName: null,
             attachedPdfText: null,
+            attachedPdfName: null,
             attachedPdfPages: 0,
             chatHistory: [],
-            savedNotebook: [],
-            isGenerating: false
+            savedNotebook: []
         };
 
-        // =========================================================
-        // INICIALIZAÇÃO E GERENCIAMENTO DE CHAVE API
-        // =========================================================
         window.onload = function () {
             try {
-                const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
-                if (raw) {
-                    appState.savedNotebook = JSON.parse(raw);
+                const saved = localStorage.getItem(STORAGE_HISTORY_KEY);
+                if (saved) {
+                    appState.savedNotebook = JSON.parse(saved);
+                    renderSavedHistory();
                 }
-            } catch (e) {
-                appState.savedNotebook = [];
-            }
-            updateApiKeyButtonUI();
-            renderSavedHistory();
+            } catch (e) {}
+            updateApiKeyButtonState();
         };
 
+        // =========================================================
+        // GERENCIAMENTO DA CHAVE API DO GOOGLE GEMINI
+        // =========================================================
         function getStoredApiKey() {
             try {
-                return (localStorage.getItem(STORAGE_API_KEY) || '').replace(/\s+/g, '').trim();
+                return (localStorage.getItem(STORAGE_API_KEY) || '').trim();
             } catch (e) {
                 return '';
             }
         }
 
-        function updateApiKeyButtonUI() {
-            const key = getStoredApiKey();
+        function updateApiKeyButtonState() {
             const btn = document.getElementById('btn-api-key');
             const label = document.getElementById('api-key-status-label');
             if (!btn || !label) return;
 
-            if (key && key.length > 10) {
+            const key = getStoredApiKey();
+            if (key) {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition';
-                btn.innerHTML = '<i class="fa-solid fa-key text-emerald-600"></i><span id="api-key-status-label">API Ativa</span>';
+                label.textContent = 'API Ativa';
             } else {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition';
-                btn.innerHTML = '<i class="fa-solid fa-key text-amber-600"></i><span id="api-key-status-label">Configurar API</span>';
+                label.textContent = 'Configurar API';
             }
         }
 
@@ -449,20 +525,17 @@
 
         function saveApiKey() {
             const input = document.getElementById('api-key-input');
-            const val = (input?.value || '').replace(/\s+/g, '').trim();
-            if (!val || val.length < 15) {
-                showToast('Cole uma chave API válida (começando com AIza...) antes de salvar.', 'warning');
+            const cleanKey = (input?.value || '').replace(/\s+/g, '').trim();
+            if (!cleanKey) {
+                showToast('Cole uma Chave API válida antes de salvar.', 'warning');
                 return;
             }
             try {
-                localStorage.setItem(STORAGE_API_KEY, val);
-            } catch (e) {
-                showToast('Não foi possível salvar no navegador (verifique se está em aba anônima).', 'warning');
-                return;
-            }
-            updateApiKeyButtonUI();
+                localStorage.setItem(STORAGE_API_KEY, cleanKey);
+            } catch (e) {}
+            updateApiKeyButtonState();
             closeApiKeyModal();
-            showToast('Chave API salva com sucesso! Já pode resolver questões.', 'success');
+            showToast('Chave API salva com sucesso! A Pitica está pronta.', 'success');
         }
 
         function removeSavedApiKey() {
@@ -471,18 +544,16 @@
             } catch (e) {}
             const input = document.getElementById('api-key-input');
             if (input) input.value = '';
-            updateApiKeyButtonUI();
+            updateApiKeyButtonState();
             closeApiKeyModal();
             showToast('Chave API removida deste navegador.', 'info');
         }
 
         // =========================================================
-        // MODOS DE ESTUDO E CONTROLES DE ENTRADA
+        // CONTROLES DE MODO, PESQUISA WEB, IMAGEM E PDF
         // =========================================================
         function setStudyMode(mode) {
-            if (!STUDY_MODES[mode]) return;
             appState.studyMode = mode;
-
             document.querySelectorAll('.mode-btn').forEach(btn => {
                 btn.className = 'mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 cursor-pointer whitespace-nowrap transition';
             });
@@ -490,9 +561,8 @@
             if (activeBtn) {
                 activeBtn.className = 'mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white shadow-2xs cursor-pointer whitespace-nowrap transition';
             }
-
             const footerLabel = document.getElementById('mode-indicator-footer');
-            if (footerLabel) {
+            if (footerLabel && STUDY_MODES[mode]) {
                 footerLabel.textContent = `Modo: ${STUDY_MODES[mode].label}`;
             }
         }
@@ -504,47 +574,46 @@
             if (appState.useGrounding) {
                 btn.className = 'px-2.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer shrink-0 transition';
                 btn.innerHTML = '<i class="fa-solid fa-globe"></i><span class="hidden sm:inline">Web ON</span>';
-                showToast('Pesquisa acadêmica na Web ativada!', 'success');
+                showToast('Pesquisa acadêmica na Web ativada.', 'success');
             } else {
                 btn.className = 'px-2.5 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 transition';
                 btn.innerHTML = '<i class="fa-solid fa-globe"></i><span class="hidden sm:inline">Web OFF</span>';
-                showToast('Pesquisa Web desativada (modo offline/rápido).', 'info');
+                showToast('Pesquisa na Web desativada.', 'info');
             }
         }
 
         function handleImageUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            readImageFile(file);
-            event.target.value = '';
+            processImageFile(file);
         }
 
         function handlePasteImage(event) {
-            const items = event.clipboardData?.items;
-            if (!items) return;
+            const items = event.clipboardData?.items || [];
             for (const item of items) {
                 if (item.type.startsWith('image/')) {
                     const file = item.getAsFile();
                     if (file) {
                         event.preventDefault();
-                        readImageFile(file);
+                        processImageFile(file);
                         break;
                     }
                 }
             }
         }
 
-        function readImageFile(file) {
+        function processImageFile(file) {
             const reader = new FileReader();
-            reader.onload = (e) => {
+            reader.onload = function (e) {
                 const dataUrl = e.target.result;
-                const [header, base64] = dataUrl.split(',');
-                const mimeMatch = header.match(/data:(.*?);base64/);
-                appState.attachedImageBase64 = base64;
-                appState.attachedImageMime = mimeMatch ? mimeMatch[1] : 'image/png';
+                const commaIdx = dataUrl.indexOf(',');
+                appState.attachedImageMime = file.type || 'image/png';
+                appState.attachedImageBase64 = dataUrl.slice(commaIdx + 1);
 
-                document.getElementById('image-preview-thumb').src = dataUrl;
-                document.getElementById('image-preview-box').classList.remove('hidden');
+                const thumb = document.getElementById('image-preview-thumb');
+                const box = document.getElementById('image-preview-box');
+                if (thumb) thumb.src = dataUrl;
+                if (box) box.classList.remove('hidden');
                 showToast('Imagem da questão anexada!', 'success');
             };
             reader.readAsDataURL(file);
@@ -553,17 +622,18 @@
         function removeAttachedImage() {
             appState.attachedImageBase64 = null;
             appState.attachedImageMime = null;
-            document.getElementById('image-preview-box').classList.add('hidden');
-            document.getElementById('image-preview-thumb').src = '';
+            const box = document.getElementById('image-preview-box');
+            const input = document.getElementById('image-file-input');
+            if (box) box.classList.add('hidden');
+            if (input) input.value = '';
         }
 
         async function handlePdfUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            event.target.value = '';
 
             if (!window.pdfjsLib) {
-                showToast('Leitor de PDF ainda carregando. Tente novamente em 2 segundos.', 'warning');
+                showToast('Leitor de PDF ainda carregando, tente em 2 segundos.', 'warning');
                 return;
             }
 
@@ -571,41 +641,43 @@
                 showToast('Lendo páginas do PDF...', 'info');
                 const arrayBuffer = await file.arrayBuffer();
                 const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-                const totalPages = pdf.numPages;
+                const maxPages = Math.min(pdf.numPages, 25);
                 let extractedText = '';
 
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
                     const page = await pdf.getPage(pageNum);
                     const textContent = await page.getTextContent();
-                    const pageStrings = textContent.items.map(item => item.str);
-                    extractedText += `\n--- PÁGINA ${pageNum} ---\n` + pageStrings.join(' ');
+                    const pageText = textContent.items.map(item => item.str).join(' ');
+                    extractedText += `\n--- Página ${pageNum} ---\n${pageText}\n`;
                 }
 
-                const cleanText = extractedText.trim();
-                if (!cleanText) {
-                    showToast('Este PDF parece ser apenas imagem escaneada. Tire um print da página e cole com Ctrl+V!', 'warning');
-                    return;
-                }
-
+                appState.attachedPdfText = extractedText.slice(0, 45000);
                 appState.attachedPdfName = file.name;
-                appState.attachedPdfText = cleanText.slice(0, 120000);
-                appState.attachedPdfPages = totalPages;
+                appState.attachedPdfPages = pdf.numPages;
 
-                document.getElementById('pdf-preview-name').textContent = file.name;
-                document.getElementById('pdf-preview-meta').textContent = `${totalPages} página(s) lida(s) • Pronto para resolver ou resumir!`;
-                document.getElementById('pdf-preview-box').classList.remove('hidden');
+                const nameEl = document.getElementById('pdf-preview-name');
+                const metaEl = document.getElementById('pdf-preview-meta');
+                const boxEl = document.getElementById('pdf-preview-box');
+
+                if (nameEl) nameEl.textContent = file.name;
+                if (metaEl) metaEl.textContent = `${pdf.numPages} página(s) lida(s)! Digite abaixo o que deseja resolver ou resumir.`;
+                if (boxEl) boxEl.classList.remove('hidden');
+
                 showToast(`PDF "${file.name}" carregado com sucesso!`, 'success');
             } catch (err) {
-                console.error('Erro ao ler PDF:', err);
+                console.error(err);
                 showToast('Não foi possível ler este PDF. Verifique se não está protegido por senha.', 'warning');
             }
         }
 
         function removeAttachedPdf() {
-            appState.attachedPdfName = null;
             appState.attachedPdfText = null;
+            appState.attachedPdfName = null;
             appState.attachedPdfPages = 0;
-            document.getElementById('pdf-preview-box').classList.add('hidden');
+            const box = document.getElementById('pdf-preview-box');
+            const input = document.getElementById('pdf-file-input');
+            if (box) box.classList.add('hidden');
+            if (input) input.value = '';
         }
 
         function handleInputKeydown(event) {
@@ -621,13 +693,13 @@
 
             if (type === 'calc') {
                 setStudyMode('passo_a_passo');
-                input.value = 'Calcule a derivada primeira de f(x) = (3x² + 2x) · e^(2x) e determine o valor de f\'(0).';
+                input.value = "Calcule a derivada primeira de f(x) = (3x² + 2x) · e^(2x) e determine o valor de f'(0).";
             } else if (type === 'mcq') {
                 setStudyMode('multipla_escolha');
-                input.value = 'Na gestão da cadeia de suprimentos e logística enxuta (Lean Logistics), o sistema Kanban tem como objetivo principal:\nA) Aumentar o estoque de segurança em todos os centros de distribuição.\nB) Controlar o fluxo de produção e reposição por meio da demanda puxada (pull system), reduzindo desperdícios e estoques intermediários.\nC) Substituir completamente o planejamento de necessidades de materiais (MRP) em empresas de grande porte.\nD) Priorizar compras em grandes lotes para obter descontos financeiros independentemente do giro.\nE) Eliminar a necessidade de rastreabilidade interna na linha de separação.';
+                input.value = "Na gestão da cadeia de suprimentos, o efeito chicote (bullwhip effect) caracteriza-se por:\nA) Redução progressiva dos estoques de segurança do varejo até a fábrica.\nB) Amplificação da variabilidade dos pedidos à medida que se sobe na cadeia de suprimentos.\nC) Eliminação total dos custos de armazenagem por meio do sistema Just-in-Time.\nD) Padronização da demanda final do consumidor em todos os elos logísticos.\nE) Diminuição do lead time de transporte entre fornecedores primários.";
             } else {
                 setStudyMode('resumo');
-                input.value = 'Explique os princípios fundamentais da Administração Científica de Frederick Taylor e sua diferença em relação à Teoria Clássica de Henri Fayol, com citação acadêmica.';
+                input.value = "Explique os princípios fundamentais da Administração Pública previstos no Art. 37 da Constituição Federal (LIMPE) com exemplos práticos.";
             }
             input.focus();
         }
@@ -641,22 +713,13 @@
             feed.innerHTML = `
                 <div id="welcome-card" class="max-w-3xl mx-auto bg-white rounded-3xl border border-indigo-100 p-5 sm:p-7 shadow-xs">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md bot-float shrink-0">
-                            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="32" y1="6" x2="32" y2="15" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="32" cy="5" r="3.5" fill="#34D399" class="antenna-glow"/>
-                                <rect x="14" y="15" width="36" height="28" rx="9" fill="#FFFFFF"/>
-                                <rect x="19" y="21" width="26" height="14" rx="5" fill="#1E1B4B"/>
-                                <circle cx="26" cy="28" r="2.8" fill="#38BDF8"/>
-                                <circle cx="38" cy="28" r="2.8" fill="#38BDF8"/>
-                                <path d="M27 32.5C29 34 35 34 37 32.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-                                <rect x="22" y="46" width="20" height="11" rx="4" fill="#E0E7FF"/>
-                            </svg>
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md bot-float shrink-0 overflow-hidden p-1">
+                            ${PITICA_AVATAR_SVG}
                         </div>
                         <div class="text-center sm:text-left">
-                            <h2 class="text-lg font-black text-slate-900">Nova Sessão de Estudos Iniciada! 🤖✨</h2>
+                            <h2 class="text-lg font-black text-slate-900">Nova Sessão de Estudos Iniciada! 🐾✨</h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                                Cole sua próxima questão, envie um print ou anexe um PDF abaixo que eu resolvo na hora!
+                                Cole sua próxima questão, envie um print ou anexe um PDF abaixo que a Pitica resolve na hora!
                             </p>
                         </div>
                     </div>
@@ -665,6 +728,67 @@
             showToast('Tela limpa para nova questão!', 'info');
         }
 
+        // =========================================================
+        // CHAMADA À API DO GEMINI COM RETRY E FALLBACK DE MODELO
+        // =========================================================
+        async function fetchGeminiWithRetry(payload, maxRetries = 3) {
+            const storedKey = getStoredApiKey();
+            const apiKey = storedKey || "";
+
+            if (!apiKey) {
+                const err = new Error('MISSING_API_KEY');
+                err.userMessage = 'Nenhuma **Chave API do Google Gemini** foi encontrada. Clique no botão **Configurar API** no topo, cole sua chave (`AIza...`) e clique em **Salvar Chave**.';
+                throw err;
+            }
+
+            const modelsToTry = ['gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
+            let lastError = null;
+
+            for (const model of modelsToTry) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+                for (let attempt = 0; attempt < maxRetries; attempt++) {
+                    try {
+                        const response = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            const errBody = await response.json().catch(() => ({}));
+                            const msg = errBody?.error?.message || `Erro HTTP ${response.status}`;
+
+                            if (response.status === 404 || response.status === 429) {
+                                lastError = new Error(`HTTP ${response.status}: ${msg}`);
+                                break;
+                            }
+
+                            if (response.status === 400 || response.status === 401 || response.status === 403) {
+                                const authErr = new Error(msg);
+                                authErr.userMessage = `Não foi possível autenticar com a Chave API (${msg}). Clique em **API Ativa / Configurar API** no topo e verifique se colou a chave completa do Google AI Studio.`;
+                                throw authErr;
+                            }
+
+                            throw new Error(`HTTP ${response.status}: ${msg}`);
+                        }
+
+                        return await response.json();
+                    } catch (err) {
+                        if (err.userMessage) throw err;
+                        lastError = err;
+                        if (attempt < maxRetries - 1) {
+                            await new Promise(res => setTimeout(res, 900 * Math.pow(2, attempt)));
+                        }
+                    }
+                }
+            }
+
+            throw lastError || new Error('Falha ao conectar aos modelos Gemini.');
+        }
+
+        // =========================================================
+        // ENVIO E RENDERIZAÇÃO DA RESPOSTA DA PITICA
         // =========================================================
         // CHAMADA À API DO GEMINI COM RETRY E FALLBACK DE MODELO
         // =========================================================
@@ -841,18 +965,18 @@
             if (thinking) {
                 if (sendBtn) sendBtn.disabled = true;
                 if (avatar) avatar.classList.add('bot-thinking');
-                if (statusText) statusText.textContent = 'Analisando enunciado, fórmulas e fontes acadêmicas...';
+                if (statusText) statusText.textContent = 'A Pitica está analisando o enunciado, fórmulas e fontes...';
 
                 const loader = document.createElement('div');
                 loader.id = loadingId;
                 loader.className = 'max-w-3xl mx-auto flex items-start gap-3';
                 loader.innerHTML = `
-                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs bot-thinking">
-                        <i class="fa-solid fa-robot text-sm"></i>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shrink-0 shadow-xs bot-thinking overflow-hidden p-0.5">
+                        ${PITICA_AVATAR_SVG}
                     </div>
                     <div class="bg-white border border-indigo-100 rounded-2xl px-4 py-3 shadow-2xs flex items-center gap-2.5 text-xs font-bold text-indigo-700">
                         <i class="fa-solid fa-circle-notch fa-spin"></i>
-                        <span>Robozinho resolvendo sua questão passo a passo...</span>
+                        <span>Pitica resolvendo sua questão passo a passo...</span>
                     </div>
                 `;
                 feed.appendChild(loader);
@@ -860,7 +984,7 @@
             } else {
                 if (sendBtn) sendBtn.disabled = false;
                 if (avatar) avatar.classList.remove('bot-thinking');
-                if (statusText) statusText.textContent = 'Pronto para resolver questões, cálculos, provas e artigos com fontes.';
+                if (statusText) statusText.textContent = 'A Pitica está pronta para resolver questões, cálculos, provas e PDFs com fontes.';
                 const existing = document.getElementById(loadingId);
                 if (existing) existing.remove();
             }
@@ -921,12 +1045,12 @@
             ` : '';
 
             wrapper.innerHTML = `
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
-                    <i class="fa-solid fa-robot text-sm"></i>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shrink-0 shadow-xs mt-0.5 overflow-hidden p-0.5">
+                    ${PITICA_AVATAR_SVG}
                 </div>
                 <div class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl rounded-tl-xs p-4 sm:p-5 shadow-2xs">
                     <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-100">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-indigo-600">Resolução do Robozinho</span>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-indigo-600">Resolução da Pitica 🐾</span>
                         <div class="flex items-center gap-1.5">
                             ${questionToSave ? `
                                 <button onclick="saveToNotebook('${responseId}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition">
@@ -1081,7 +1205,7 @@
             };
             const toast = document.createElement('div');
             toast.className = `px-4 py-2.5 rounded-xl border shadow-lg text-xs font-bold flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid fa-robot"></i><span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid fa-paw"></i><span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
